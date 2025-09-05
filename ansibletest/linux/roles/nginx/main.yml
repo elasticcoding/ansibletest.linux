@@ -1,0 +1,17 @@
+ ---
+    - name: Install NGINX
+      ansible.builtin.apt: # Or yum/dnf for RHEL-based systems
+        name: nginx
+        state: present
+
+    - name: Ensure NGINX service is running and enabled
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Copy custom NGINX configuration (optional)
+      ansible.builtin.template: # Or copy
+        src: nginx.conf.j2 # Or nginx.conf
+        dest: /etc/nginx/nginx.conf
+      notify: Restart NGINX
